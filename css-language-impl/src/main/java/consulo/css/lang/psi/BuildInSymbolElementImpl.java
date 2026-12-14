@@ -16,6 +16,11 @@
 
 package consulo.css.lang.psi;
 
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
+import consulo.navigation.Navigatable;
 import consulo.language.impl.psi.FakePsiElement;
 import consulo.language.psi.PsiElement;
 import consulo.xstylesheet.psi.reference.BuildInSymbolElement;
@@ -32,13 +37,13 @@ public class BuildInSymbolElementImpl extends FakePsiElement implements BuildInS
     }
 
     @Override
-    public boolean canNavigate() {
-        return false;
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return Navigatable.noNavigation();
     }
 
     @Override
-    public boolean canNavigateToSource() {
-        return false;
+    public NavigateOptions calcNavigateOptions() {
+        return NavigateOptions.NONE;
     }
 
     @Override
