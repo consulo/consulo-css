@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package consulo.xstylesheet.impl.html.psi.reference.file;
 
+import consulo.annotation.access.RequiredReadAction;
 import consulo.language.ast.ASTNode;
 import consulo.language.psi.*;
 import consulo.language.psi.filter.ElementFilter;
@@ -23,12 +23,13 @@ import consulo.language.psi.filter.ElementFilterBase;
 import consulo.language.psi.path.FileReferenceSet;
 import consulo.language.psi.util.PsiElementFilter;
 import consulo.language.util.ProcessingContext;
-import consulo.util.lang.function.Condition;
 import consulo.xml.language.psi.XmlAttribute;
 import consulo.xml.language.psi.XmlAttributeValue;
 import consulo.xml.language.psi.XmlTag;
 import consulo.xml.language.psi.XmlTokenType;
 import consulo.xstylesheet.psi.XStyleSheetFile;
+
+import java.util.function.Predicate;
 
 /**
  * @author VISTALL
@@ -64,6 +65,7 @@ public class HtmlHrefToCssFileReferenceProvider extends PsiReferenceProvider {
     }
 
     @Override
+    @RequiredReadAction
     public PsiReference[] getReferencesByElement(PsiElement psiElement, ProcessingContext processingContext) {
         XmlAttributeValue xmlAttributeValue = (XmlAttributeValue)psiElement;
         ASTNode value = xmlAttributeValue.getNode().findChildByType(XmlTokenType.XML_ATTRIBUTE_VALUE_TOKEN);
@@ -72,7 +74,7 @@ public class HtmlHrefToCssFileReferenceProvider extends PsiReferenceProvider {
         }
         FileReferenceSet fileReferenceSet = new FileReferenceSet(value.getPsi()) {
             @Override
-            public Condition<PsiFileSystemItem> getReferenceCompletionFilter() {
+            public Predicate<PsiFileSystemItem> getReferenceCompletionFilter() {
                 return item -> item instanceof XStyleSheetFile || item instanceof PsiDirectory;
             }
         };
